@@ -1,0 +1,21 @@
+name: Ask for a free trial
+description: Tell us which device to watch. This form is public, so leave out anything confidential.
+title: "Trial: "
+labels: [trial]
+body:
+  - type: markdown
+    attributes: { value: "**This request is public.** Do not include confidential details, personal data or patient information. No payment is taken." }
+  - type: input
+    id: code
+    attributes: { label: FDA product code or type of device, placeholder: "For example FRN, infusion pump" }
+    validations: { required: true }
+  - type: input
+    id: words
+    attributes: { label: Words to search for, placeholder: "infusion pump, syringe pump" }
+  - type: dropdown
+    id: price
+    attributes: { label: "After the trial, would $49 a month be acceptable?", options: ["Yes", "Maybe", "No"] }
+    validations: { required: true }
+  - type: textarea
+    id: missing
+    attributes: { label: What would you need before you could rely on this log? }

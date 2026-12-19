@@ -1,0 +1,49 @@
+name: Daily record
+on:
+  schedule: [{ cron: "17 6 * * *" }]
+  workflow_dispatch:
+permissions: {}
+concurrency: { group: record, cancel-in-progress: false }
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions: { contents: write, id-token: write, attestations: write }
+    outputs: { stopped: "${{ steps.stop.outputs.stopped }}" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - id: stop
+        run: if [ -f STOP ]; then echo "stopped=yes" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.stop.outputs.stopped != 'yes'
+        run: |
+          node --test test.mjs
+          node recorder.mjs verify
+          node recorder.mjs run
+          node recorder.mjs verify
+      - if: steps.stop.outputs.stopped != 'yes'
+        uses: actions/attest-build-provenance@v4
+        with: { subject-path: log/log.jsonl }
+      - if: steps.stop.outputs.stopped != 'yes'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add log/log.jsonl
+          git commit -m "Daily record"
+          git push
+      - if: steps.stop.outputs.stopped != 'yes'
+        run: node site.mjs _site "https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}" "$GITHUB_REPOSITORY"
+      - if: steps.stop.outputs.stopped != 'yes'
+        uses: actions/upload-pages-artifact@v5
+        with: { path: _site }
+  publish:
+    needs: record
+    if: needs.record.outputs.stopped != 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

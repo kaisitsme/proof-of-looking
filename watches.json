@@ -1,0 +1,142 @@
+[
+ {
+  "id": "continuous-glucose-monitor",
+  "name": "Continuous glucose monitor",
+  "code": "QBJ",
+  "fdaName": "Integrated Continuous Glucose Monitoring System, Factory Calibrated",
+  "terms": [
+   "continuous glucose monitor",
+   "glucose monitoring",
+   "glucose sensor"
+  ],
+  "from": "2026-09-18"
+ },
+ {
+  "id": "infusion-pump",
+  "name": "Infusion pump",
+  "code": "FRN",
+  "fdaName": "Pump, Infusion",
+  "terms": [
+   "infusion pump",
+   "syringe pump",
+   "pump infusion set"
+  ],
+  "from": "2026-09-18"
+ },
+ {
+  "id": "radiology-image-software",
+  "name": "Radiology image software",
+  "code": "LLZ",
+  "fdaName": "System, Image Processing, Radiological",
+  "terms": [
+   "radiology software",
+   "image processing software",
+   "PACS"
+  ],
+  "from": "2026-09-18"
+ },
+ {
+  "id": "blood-pressure-monitor",
+  "name": "Blood pressure monitor",
+  "code": "DXN",
+  "fdaName": "System, Measurement, Blood-Pressure, Non-Invasive",
+  "terms": [
+   "blood pressure monitor",
+   "sphygmomanometer"
+  ],
+  "from": "2026-09-18"
+ },
+ {
+  "id": "home-blood-glucose-test",
+  "name": "Home blood glucose test",
+  "code": "NBW",
+  "fdaName": "System, Test, Blood Glucose, Over The Counter",
+  "terms": [
+   "blood glucose meter",
+   "glucose test strip",
+   "glucometer"
+  ],
+  "from": "2026-09-18"
+ },
+ {
+  "id": "automated-external-defibrillator",
+  "name": "Automated external defibrillator",
+  "code": "MKJ",
+  "fdaName": "Automated External Defibrillators (Non-Wearable)",
+  "terms": [
+   "defibrillator",
+   "AED pads"
+  ],
+  "from": "2026-09-18"
+ },
+ {
+  "id": "surgical-laser",
+  "name": "Surgical laser",
+  "code": "GEX",
+  "fdaName": "Powered Laser Surgical Instrument",
+  "terms": [
+   "surgical laser",
+   "laser system",
+   "laser fiber"
+  ],
+  "from": "2026-09-18"
+ },
+ {
+  "id": "continuous-thermometer",
+  "name": "Continuous thermometer",
+  "code": "FLL",
+  "fdaName": "Continuous Measurement Thermometer",
+  "terms": [
+   "thermometer",
+   "temperature probe"
+  ],
+  "from": "2026-09-18"
+ },
+ {
+  "id": "pulse-oximeter",
+  "name": "Pulse oximeter",
+  "code": "DQA",
+  "fdaName": "Oximeter",
+  "terms": [
+   "pulse oximeter",
+   "oximeter",
+   "oximetry sensor"
+  ],
+  "from": "2026-09-18"
+ },
+ {
+  "id": "non-continuous-ventilator",
+  "name": "Non-continuous ventilator",
+  "code": "BZD",
+  "fdaName": "Ventilator, Non-Continuous (Respirator)",
+  "terms": [
+   "CPAP",
+   "BiPAP",
+   "positive airway pressure"
+  ],
+  "from": "2026-09-18"
+ },
+ {
+  "id": "powered-wheelchair",
+  "name": "Powered wheelchair",
+  "code": "ITI",
+  "fdaName": "Wheelchair, Powered",
+  "terms": [
+   "powered wheelchair",
+   "electric wheelchair",
+   "power wheelchair"
+  ],
+  "from": "2026-09-18"
+ },
+ {
+  "id": "radiology-triage-software",
+  "name": "Radiology triage software",
+  "code": "QAS",
+  "fdaName": "Radiological Computer-Assisted Triage And Notification Software",
+  "terms": [
+   "triage software",
+   "computer-assisted triage"
+  ],
+  "from": "2026-09-18"
+ }
+]
